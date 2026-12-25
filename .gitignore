@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific
+data/raw/
+*.duckdb
+*.duckdb.wal
+target/
+logs/
+dbt_packages/
+.env
