@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: category_translation
+    description: "Translation of Olist product category names from Portuguese to English. 71 categories."
+    columns:
+      - name: category_name_pt
+        description: "Category name in Portuguese, as used in the products table."
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name_en
+        description: "Category name in English."
+        data_tests:
+          - not_null
