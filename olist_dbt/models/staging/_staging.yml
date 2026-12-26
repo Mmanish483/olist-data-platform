@@ -41,3 +41,36 @@ models:
         description: "Two-letter Brazilian state code."
         data_tests:
           - not_null
+
+  - name: stg_order_items
+    description: "One row per item in an order. An order with 3 products has 3 rows."
+    columns:
+      - name: order_item_key
+        description: "Unique key for each row: order_id + item number."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Order this item belongs to."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: item_number
+        description: "Position of the item within the order (1, 2, 3...)."
+      - name: product_id
+        description: "Product bought."
+        data_tests:
+          - not_null
+      - name: seller_id
+        description: "Seller of the item."
+        data_tests:
+          - not_null
+      - name: item_price
+        description: "Price of the item in BRL, excluding shipping."
+        data_tests:
+          - not_null
+      - name: freight_cost
+        description: "Shipping cost of the item in BRL."
