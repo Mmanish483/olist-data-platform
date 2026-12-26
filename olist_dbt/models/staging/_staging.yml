@@ -121,3 +121,39 @@ models:
         description: "Two-letter Brazilian state code."
         data_tests:
           - not_null
+  - name: stg_reviews
+    description: "One row per review-order pair. 789 review IDs are linked to more than one order, and some orders have more than one review, so neither review_id nor order_id is unique on its own."
+    columns:
+      - name: review_order_key
+        description: "Unique key for each row: review_id + order_id."
+        data_tests:
+          - unique
+          - not_null
+      - name: review_id
+        description: "Review identifier. Can repeat when one review covers several orders."
+        data_tests:
+          - not_null
+      - name: order_id
+        description: "Order being reviewed. Can repeat when an order has several reviews."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: review_score
+        description: "Customer rating from 1 (worst) to 5 (best)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: comment_title
+        description: "Optional review title written by the customer."
+      - name: comment_message
+        description: "Optional review text written by the customer."
+      - name: review_created_at
+        description: "When the review request was sent to the customer."
+      - name: review_answered_at
+        description: "When the customer answered the review."
