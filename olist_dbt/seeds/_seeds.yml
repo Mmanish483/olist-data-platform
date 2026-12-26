@@ -2,7 +2,7 @@ version: 2
 
 seeds:
   - name: category_translation
-    description: "Translation of Olist product category names from Portuguese to English. 71 categories."
+    description: "Translation of Olist product category names from Portuguese to English. 71 categories from Olist plus 2 added manually (pc_gamer, portateis_cozinha_e_preparadores_de_alimentos) that were missing from the original file."
     columns:
       - name: category_name_pt
         description: "Category name in Portuguese, as used in the products table."
