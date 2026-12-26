@@ -58,3 +58,102 @@ Notes on what I learned while building this project: concepts, decisions and pro
 
 ### Tools set up
 Python 3.13.17 · VS Code (Python, Jupyter, YAML, Power User for dbt extensions) · Git · DBeaver · dbt Core v1 + dbt-duckdb · GitHub repo `olist-data-platform` · Olist dataset (9 CSV files in `data/raw`, not uploaded to GitHub)
+
+
+
+---
+
+## Day 2 — Loading data, dbt basics and the staging layer
+
+### DuckDB
+- An **embedded** analytics database: no server, no login. The whole database is one file (`olist.duckdb`).
+- Compared with SQL Server/Postgres: no host/port/password, just a file path. SQL is very close to Postgres.
+- Built for analytics (OLAP), not for applications (OLTP).
+- Very practical at work: query big CSV/Parquet files directly with SQL, e.g. `SELECT ... FROM 'file.csv'`, with no Excel row limit.
+- Only one program can write to the file at a time → disconnect DBeaver before running Python or dbt.
+- DBeaver connects to it with the file path (DuckDB driver), like SSMS for SQL Server.
+
+### Loading the raw data (`scripts/load_raw.py`)
+- Loops over the 9 CSV files in `data/raw`.
+- Builds a clean table name from each file name (`olist_sellers_dataset.csv` → `sellers`).
+- Runs `CREATE OR REPLACE TABLE raw.<name> AS SELECT * FROM read_csv_auto('<file>')`.
+- Only the names are cleaned; the data is copied untouched into the `raw` schema. All data cleaning happens in dbt.
+- Reproducible: delete `olist.duckdb`, run the script, then `dbt build`, and everything is rebuilt.
+
+### dbt: what it is and why
+- dbt = the **T in ELT**. It turns raw data into clean, trusted tables using SQL `SELECT` statements, and tests and documents them.
+- I write only the SELECT; dbt writes the `CREATE VIEW/TABLE`, works out the build order, runs tests, generates docs.
+- Why companies use it: one definition of each metric, errors caught by tests, shared versioned logic, documentation and lineage.
+- When to use what: **dbt** for analytics/reporting transformations in a warehouse; **stored procedures** for operational logic in application databases (row-by-row updates, transactions); **plain SQL** for one-off questions.
+
+### dbt building blocks
+| Piece | File | Purpose |
+|---|---|---|
+| Profile | `profiles.yml` | Connection: which database (`path: ../olist.duckdb`) |
+| Project settings | `dbt_project.yml` | e.g. staging = view, marts = table |
+| Sources | `_sources.yml` (written by hand) | Declares the raw tables; `{{ source('olist','orders') }}` → `"olist"."raw"."orders"` |
+| Models | `models/.../*.sql` | One SELECT each; file name = model name = view/table name |
+| Tests & docs | `_staging.yml` | Descriptions and rules the data must follow |
+| Seeds | `seeds/*.csv` + `_seeds.yml` | Small reference CSVs inside the project, loaded as tables |
+
+- `source()` = raw table from outside; `ref()` = a model or seed built by dbt.
+- How `dbt build` works: **compile** (fill in `{{ }}`, saved in `target/compiled`) → **run** (wrap in CREATE VIEW/TABLE, saved in `target/run`) → **test**. If a model fails, dbt skips everything that depends on it.
+- A test is just a SQL query looking for bad rows: 0 rows = PASS.
+
+### Layers and naming
+- `staging/` = clean **one** raw table (rename, cast, fix formats, create keys). Same number of rows as the raw table. **No joins, no aggregations, no business rules.**
+- `marts/` = business-ready tables (joins, calculations, business definitions): `fct_` for events/transactions, `dim_` for descriptive entities.
+- Every raw table that is used gets a staging model, even if clean; tables not used yet get none (geolocation skipped for now).
+- Naming conventions: snake_case, `_at` for timestamps, `_id` for IDs, `_key` for created keys, same name for the same thing everywhere.
+
+### Grain and keys
+- **Grain** = what one row represents. Always check it: `COUNT(*)` vs `COUNT(DISTINCT key)`.
+- When no single column is unique, create a combined key (`order_id || '-' || item_number`) and test it.
+
+### Choosing tests (checklist)
+| Column type | Tests |
+|---|---|
+| Unique key of the row | `unique` + `not_null` |
+| Link to another table | `not_null` + `relationships` (like a foreign key check) |
+| Fixed list of values | `accepted_values` (`quote: false` for numbers) |
+| Must always be filled | `not_null` |
+| Optional / free text | description only |
+- Never put `not_null` on a column where I found empty values.
+
+### Models built today
+| Model | Grain | Key lesson |
+|---|---|---|
+| stg_orders | One row per order | First model, sources, tests |
+| stg_customers | One row per customer record | customer_id (per order) vs customer_unique_id (real person); lpad postal codes |
+| stg_order_items | One row per item in an order | Grain, combined key, relationships test |
+| stg_payments | One row per payment | Checking values; one delivered order has no payment |
+| stg_sellers | One row per seller | Practising the pattern |
+| stg_reviews | One row per review-order pair | Investigating duplicates; business rules belong in marts |
+| stg_products | One row per product | Misspelled raw columns; relationships test to a seed |
+| seed category_translation | One row per category | Fixed 2 missing translations myself |
+
+Data quality findings and decisions: see `docs/data_quality.md`.
+
+### Commands I used
+| Command | What it does |
+|---|---|
+| `python scripts/load_raw.py` | Creates `olist.duckdb` and loads the raw tables |
+| `dbt init olist_dbt` | Creates a dbt project |
+| `dbt debug` | Checks the connection |
+| `dbt build` | Seeds + models + tests, in order (use this daily) |
+| `dbt build --select stg_customers` | Builds and tests only one model |
+| `dbt seed` | Loads seeds only |
+| `dbt compile` | Writes the final SQL without running it |
+| `dbt show --select <model>` / `--inline "<sql>"` | Previews data or runs a quick query |
+| `git add -A` | Stages all changes in the whole repo (even from a subfolder) |
+
+### Problems I solved
+| Problem | Cause | Fix |
+|---|---|---|
+| `syntax error at or near "{"` | `{{ source(...) }}` written incorrectly | Exactly two braces, no space between them |
+| Model in the wrong place | File created in `models/` instead of `models/staging/` | Moved it into `staging` |
+| `mapping values are not allowed` | YAML indentation broken when pasting | Replaced the file; each `- name:` at Col 3, spaces not tabs |
+| `No such file or directory` | Ran a Python script from the `olist_dbt` folder | Python scripts from the main folder, dbt from `olist_dbt` |
+| PowerShell parameter error | Nested quotes in a long `python -c` command | Put the code in a `.py` script instead |
+| LF/CRLF warning from Git | Windows vs Linux line endings | Harmless; optional `.gitattributes` |
+| Warning about unused config path | `marts` folder still empty | Disappears when the first mart is created |
