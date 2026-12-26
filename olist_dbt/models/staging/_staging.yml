@@ -105,3 +105,19 @@ models:
         description: "Amount paid in BRL."
         data_tests:
           - not_null  
+  - name: stg_sellers
+    description: "One row per seller, with their location."
+    columns:
+      - name: seller_id
+        description: "Unique identifier of the seller."
+        data_tests:
+          - unique
+          - not_null
+      - name: zip_code_prefix
+        description: "First 5 digits of the seller's postal code, as text with leading zeros."
+      - name: city
+        description: "Seller city."
+      - name: state
+        description: "Two-letter Brazilian state code."
+        data_tests:
+          - not_null
