@@ -67,7 +67,7 @@ Python 3.13.17 · VS Code (Python, Jupyter, YAML, Power User for dbt extensions)
 
 ### DuckDB
 - An **embedded** analytics database: no server, no login. The whole database is one file (`olist.duckdb`).
-- Compared with SQL Server/Postgres: no host/port/password, just a file path. SQL is very close to Postgres.
+- Compared with SQL Server/Postgres: no host/port, just a file path. SQL is very close to Postgres.
 - Built for analytics (OLAP), not for applications (OLTP).
 - Very practical at work: query big CSV/Parquet files directly with SQL, e.g. `SELECT ... FROM 'file.csv'`, with no Excel row limit.
 - Only one program can write to the file at a time → disconnect DBeaver before running Python or dbt.
