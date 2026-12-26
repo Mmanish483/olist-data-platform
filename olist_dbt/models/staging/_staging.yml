@@ -157,3 +157,33 @@ models:
         description: "When the review request was sent to the customer."
       - name: review_answered_at
         description: "When the customer answered the review."
+
+  - name: stg_products
+    description: "One row per product. 610 products have no category and 2 have no weight or dimensions, so those columns can be empty. Category names are in Portuguese here; the English name is added in dim_products."
+    columns:
+      - name: product_id
+        description: "Unique identifier of the product."
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name_pt
+        description: "Product category in Portuguese. Empty for 610 products."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('category_translation')
+                field: category_name_pt
+      - name: name_length
+        description: "Number of characters in the product name (raw column was misspelled 'product_name_lenght')."
+      - name: description_length
+        description: "Number of characters in the product description (raw column was misspelled 'product_description_lenght')."
+      - name: photos_count
+        description: "Number of product photos published."
+      - name: weight_g
+        description: "Product weight in grams. Empty for 2 products."
+      - name: length_cm
+        description: "Product length in centimetres."
+      - name: height_cm
+        description: "Product height in centimetres."
+      - name: width_cm
+        description: "Product width in centimetres."
