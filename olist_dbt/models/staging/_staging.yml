@@ -10,7 +10,7 @@ models:
           - unique
           - not_null
       - name: customer_id
-        description: "Customer who placed the order."
+        description: "Customer record that placed the order."
         data_tests:
           - not_null
       - name: order_status
@@ -20,3 +20,24 @@ models:
               arguments:
                 values: ['delivered', 'shipped', 'canceled', 'unavailable',
                          'invoiced', 'processing', 'created', 'approved']
+
+  - name: stg_customers
+    description: "One row per customer record. Olist creates a new customer_id for every order; customer_unique_id identifies the real person."
+    columns:
+      - name: customer_id
+        description: "Customer record ID, unique per order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_unique_id
+        description: "ID of the real person. Repeats when a person places several orders."
+        data_tests:
+          - not_null
+      - name: zip_code_prefix
+        description: "First 5 digits of the postal code, stored as text with leading zeros."
+      - name: city
+        description: "Customer city."
+      - name: state
+        description: "Two-letter Brazilian state code."
+        data_tests:
+          - not_null
