@@ -74,3 +74,34 @@ models:
           - not_null
       - name: freight_cost
         description: "Shipping cost of the item in BRL."
+  - name: stg_payments
+    description: "One row per payment of an order. An order can be paid in several parts (e.g. voucher + credit card)."
+    columns:
+      - name: payment_key
+        description: "Unique key for each row: order_id + payment number."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Order this payment belongs to."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: payment_number
+        description: "Position of the payment within the order (1, 2, 3...)."
+      - name: payment_method
+        description: "Payment method. 'not_defined' marks 3 payments with no recorded method and a value of 0."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
+      - name: installments
+        description: "Number of instalments chosen by the customer."
+      - name: payment_amount
+        description: "Amount paid in BRL."
+        data_tests:
+          - not_null  
