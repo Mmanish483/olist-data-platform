@@ -79,7 +79,7 @@ olist-data-platform/
 
 **1. Clone and install**
 ```bash
-git clone https://github.com/YOUR-USERNAME/olist-data-platform.git
+git https://github.com/Mmanish483/olist-data-platform.git
 cd olist-data-platform
 python -m venv .venv
 .venv\Scripts\Activate.ps1        # Windows (PowerShell)
