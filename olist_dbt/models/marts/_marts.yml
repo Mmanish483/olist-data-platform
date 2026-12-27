@@ -63,3 +63,21 @@ models:
         description: "Sum of order values (products + freight) across all orders, in BRL."
       - name: avg_review_score
         description: "Average review score across the person's reviewed orders. Empty if they never left a review."
+  - name: dim_products
+    description: "One row per product, with the English category name from the category_translation seed. The 610 products with no category are labelled 'unknown'."
+    columns:
+      - name: product_id
+        description: "Unique identifier of the product. Primary key of this dimension."
+        data_tests:
+          - unique
+          - not_null
+      - name: category_name_pt
+        description: "Category name in Portuguese, or 'unknown' if missing."
+      - name: category_name_en
+        description: "Category name in English, or 'unknown' if missing."
+        data_tests:
+          - not_null
+      - name: weight_g
+        description: "Product weight in grams. Empty for 2 products."
+      - name: volume_cm3
+        description: "Length x height x width, in cubic centimetres. Empty when a dimension is missing."
