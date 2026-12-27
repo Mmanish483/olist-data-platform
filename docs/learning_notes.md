@@ -157,3 +157,17 @@ Data quality findings and decisions: see `docs/data_quality.md`.
 | PowerShell parameter error | Nested quotes in a long `python -c` command | Put the code in a `.py` script instead |
 | LF/CRLF warning from Git | Windows vs Linux line endings | Harmless; optional `.gitattributes` |
 | Warning about unused config path | `marts` folder still empty | Disappears when the first mart is created |
+
+---
+
+## Day 4 (part 1) — Business analysis in a notebook
+
+- Jupyter notebook in VS Code: code + results + markdown notes. Kernel = .venv. Run a cell with Shift + Enter.
+- Connect with duckdb.connect("../olist.duckdb", read_only=True). Read-only so dbt can still write; "../" because the notebook is in analysis/.
+- .df() turns a query result into a pandas DataFrame. Filter rows with df[condition] (like WHERE); new column = calculation on whole columns.
+- Always check the date range first: 2016 and Sep–Oct 2018 are incomplete → analysis period Jan 2017 – Aug 2018.
+- Compare like-for-like: Jan–Aug 2017 vs Jan–Aug 2018 (+139% revenue).
+- Chart titles state the finding, not just the topic.
+- Notebooks store their outputs inside the file: fine for public data; clear outputs for company data.
+
+Finding: revenue more than doubled year over year, but monthly orders plateaued in 2018. Growth has stalled.
