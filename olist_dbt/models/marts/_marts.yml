@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per order, with order value, payments, delivery performance and the latest review score. Built from the staging models; items, payments and reviews are summarized to one row per order before joining, to avoid fan-out."
+    columns:
+      - name: order_id
+        description: "Unique identifier of the order."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: customer_unique_id
+        description: "The real person who placed the order (stable across orders)."
+        data_tests:
+          - not_null
+      - name: order_value
+        description: "Products value + freight value, in BRL."
+      - name: paid_amount
+        description: "Total paid by the customer for the order, in BRL. 0 for the one order with no payment record."
+      - name: delivery_days
+        description: "Days from purchase to delivery. Empty if not delivered."
+      - name: delivery_delay_days
+        description: "Delivered date minus estimated date, in days. Positive = late, negative = early. Empty if not delivered."
+      - name: is_late
+        description: "True if delivered after the estimated date. Empty if not delivered."
+      - name: review_score
+        description: "Score from the most recent review of the order (1-5). Empty if the order has no review."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
