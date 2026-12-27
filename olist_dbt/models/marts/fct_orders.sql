@@ -15,9 +15,10 @@ items_per_order as (
 
     select
         order_id,
-        count(*)            as items_count,
-        sum(item_price)     as products_value,
-        sum(freight_cost)   as freight_value
+        count(*)                 as items_count,
+        sum(item_price)          as products_value,
+        sum(freight_cost)        as freight_value,
+        max(shipping_limit_at)   as shipping_limit_at   -- NEW: latest seller deadline in the order
     from {{ ref('stg_order_items') }}
     group by order_id
 
@@ -49,7 +50,7 @@ latest_review as (
 
 ),
 
-final as (
+joined as (
 
     select
         -- keys
@@ -68,6 +69,7 @@ final as (
         orders.shipped_at,
         orders.delivered_at,
         orders.estimated_delivery_at,
+        items_per_order.shipping_limit_at,
 
         -- money (0 when an order has no items or payments)
         coalesce(items_per_order.items_count, 0)          as items_count,
@@ -78,12 +80,12 @@ final as (
         coalesce(payments_per_order.payments_count, 0)    as payments_count,
         coalesce(payments_per_order.paid_amount, 0)       as paid_amount,
 
-        -- delivery (only meaningful when the order was delivered)
+        -- delivery (now using the days_between macro: works on DuckDB and BigQuery)
         orders.delivered_at is not null                   as is_delivered,
-        date_diff('day', orders.purchased_at, orders.delivered_at)
+        {{ days_between('orders.purchased_at', 'orders.delivered_at') }}
                                                           as delivery_days,
-        date_diff('day', cast(orders.estimated_delivery_at as date),
-                         cast(orders.delivered_at as date))
+        {{ days_between('cast(orders.estimated_delivery_at as date)',
+                        'cast(orders.delivered_at as date)') }}
                                                           as delivery_delay_days,
         case
             when orders.delivered_at is null then null
@@ -91,6 +93,19 @@ final as (
                > cast(orders.estimated_delivery_at as date) then true
             else false
         end                                               as is_late,
+
+        -- NEW: the two parts of the delivery
+        {{ days_between('orders.approved_at', 'orders.shipped_at') }}
+                                                          as seller_handling_days,
+        {{ days_between('orders.shipped_at', 'orders.delivered_at') }}
+                                                          as carrier_transit_days,
+
+        -- NEW: did the seller ship after the deadline?
+        case
+            when orders.shipped_at is null then null
+            when orders.shipped_at > items_per_order.shipping_limit_at then true
+            else false
+        end                                               as is_shipped_late_by_seller,
 
         -- review
         latest_review.review_score,
@@ -105,6 +120,21 @@ final as (
         on orders.order_id = payments_per_order.order_id
     left join latest_review
         on orders.order_id = latest_review.order_id
+
+),
+
+final as (
+
+    select
+        *,
+        -- NEW: why was a delivered order late?
+        case
+            when not is_delivered then null
+            when not is_late then 'on_time'
+            when is_shipped_late_by_seller then 'seller_late'
+            else 'carrier_late'
+        end                                               as late_cause
+    from joined
 
 )
 
