@@ -39,6 +39,49 @@ models:
                 values: [1, 2, 3, 4, 5]
                 quote: false
 
+  - name: fct_order_items
+    description: "One row per item sold. Use it for analysis by product, category and seller. Order-level flags (is_late, is_delivered) are copied for filtering only; never sum order-level amounts here."
+    columns:
+      - name: order_item_key
+        description: "Unique key of the row: order_id + item number."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Order the item belongs to."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: product_id
+        description: "Product sold."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+      - name: seller_id
+        description: "Seller of the item."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+      - name: customer_unique_id
+        description: "The real person who bought the item."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
+      - name: item_price
+        description: "Price of the item in BRL, excluding shipping."
+      - name: item_value
+        description: "Item price + freight cost, in BRL."
+      - name: is_shipped_late_by_seller
+        description: "True if the seller handed the item to the carrier after the shipping limit date. Empty if not shipped."
+
   - name: dim_customers
     description: "One row per real person (customer_unique_id), with location from their most recent order and a summary of their order history."
     columns:
@@ -63,6 +106,7 @@ models:
         description: "Sum of order values (products + freight) across all orders, in BRL."
       - name: avg_review_score
         description: "Average review score across the person's reviewed orders. Empty if they never left a review."
+
   - name: dim_products
     description: "One row per product, with the English category name from the category_translation seed. The 610 products with no category are labelled 'unknown'."
     columns:
@@ -81,3 +125,22 @@ models:
         description: "Product weight in grams. Empty for 2 products."
       - name: volume_cm3
         description: "Length x height x width, in cubic centimetres. Empty when a dimension is missing."
+
+  - name: dim_sellers
+    description: "One row per seller, with location and a summary of sales and shipping performance. late_shipping_rate is a descriptive attribute; recalculate overall rates from counts, never sum or average it."
+    columns:
+      - name: seller_id
+        description: "Unique identifier of the seller. Primary key of this dimension."
+        data_tests:
+          - unique
+          - not_null
+      - name: items_sold
+        description: "Number of items sold by the seller."
+      - name: orders_count
+        description: "Number of distinct orders containing the seller's items."
+      - name: total_item_price
+        description: "Sum of item prices sold by the seller, in BRL (excluding freight)."
+      - name: items_shipped_late
+        description: "Items handed to the carrier after the shipping limit date."
+      - name: late_shipping_rate
+        description: "items_shipped_late / items_shipped. Empty if the seller never shipped."
