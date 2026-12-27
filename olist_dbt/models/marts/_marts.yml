@@ -17,6 +17,10 @@ models:
         description: "The real person who placed the order (stable across orders)."
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
       - name: order_value
         description: "Products value + freight value, in BRL."
       - name: paid_amount
@@ -34,3 +38,28 @@ models:
               arguments:
                 values: [1, 2, 3, 4, 5]
                 quote: false
+
+  - name: dim_customers
+    description: "One row per real person (customer_unique_id), with location from their most recent order and a summary of their order history."
+    columns:
+      - name: customer_unique_id
+        description: "The real person. Primary key of this dimension."
+        data_tests:
+          - unique
+          - not_null
+      - name: city
+        description: "City from the customer's most recent order."
+      - name: state
+        description: "State from the customer's most recent order."
+      - name: first_order_date
+        description: "Date of the customer's first order."
+      - name: orders_count
+        description: "Number of orders placed by this person."
+        data_tests:
+          - not_null
+      - name: is_repeat_customer
+        description: "True if the person placed more than one order."
+      - name: total_order_value
+        description: "Sum of order values (products + freight) across all orders, in BRL."
+      - name: avg_review_score
+        description: "Average review score across the person's reviewed orders. Empty if they never left a review."
