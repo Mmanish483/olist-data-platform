@@ -228,7 +228,7 @@ Finding: revenue more than doubled year over year, but monthly orders plateaued 
 
 ---
 
-## Day 4 (part 2) — Cohort analysis (reusable recipe)
+## Day 4 (part 2) — Cohort analysis 
 
 ### What it is
 A cohort analysis groups customers by **when they started**, then counts what share of each group is still active 1, 2, 3… periods later.
