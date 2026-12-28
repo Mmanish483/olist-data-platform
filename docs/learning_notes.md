@@ -224,3 +224,79 @@ Data quality findings and decisions: see `docs/data_quality.md`.
 - Notebooks store their outputs inside the file: fine for public data; clear outputs for company data.
 
 Finding: revenue more than doubled year over year, but monthly orders plateaued in 2018. Growth has stalled.
+
+
+---
+
+## Day 4 (part 2) — Cohort analysis (reusable recipe)
+
+### What it is
+A cohort analysis groups customers by **when they started**, then counts what share of each group is still active 1, 2, 3… periods later.
+
+### Decide 3 things first
+1. **Who is the customer?** The right ID (Olist: `customer_unique_id`, not `customer_id`).
+2. **What is the start event?** First order, sign-up, first deposit…
+3. **What counts as active?** Any order, a paid order, a login…
+
+### The 5 steps (never change)
+1. For each customer, find the start date → `min(order_date)` → **cohort month**
+2. List every month each customer was active → **activity month**
+3. Join the two on the customer
+4. Period = months between cohort month and activity month (0, 1, 2…)
+5. Count distinct customers per cohort and period, then divide by period 0 → **retention %**
+
+### Tiny example
+| customer | orders |
+|---|---|
+| Ana | Jan, Mar |
+| Ben | Jan |
+| Carla | Feb, Mar |
+
+| cohort | period 0 | period 1 | period 2 |
+|---|---|---|---|
+| Jan | 2 (100%) | 0 (0%) | 1 (50%) |
+| Feb | 1 (100%) | 1 (100%) | — |
+
+Read: of the 2 people who started in January, 50% bought again 2 months later.
+
+### SQL template
+~~~sql
+with cohort as (
+    select customer_id,
+           date_trunc('month', min(order_date)) as cohort_month
+    from orders
+    group by customer_id
+),
+
+activity as (
+    select distinct customer_id,
+           date_trunc('month', order_date) as activity_month
+    from orders
+)
+
+select
+    c.cohort_month,
+    date_diff('month', c.cohort_month, a.activity_month) as period,
+    count(distinct a.customer_id) as customers
+from cohort c
+join activity a on c.customer_id = a.customer_id
+group by 1, 2
+order by 1, 2
+~~~
+Then divide each cell by its cohort's period-0 count (pandas: `pivot.div(pivot[0], axis=0) * 100`).
+
+### Other choices
+- **Cohort type:** acquisition (start date, most common), behavioral (what they did first, e.g. late first order), attribute (channel, region).
+- **Time grain:** month for e-commerce/banking/subscriptions; day or week for apps; quarter for B2B.
+- **Retention type:** classic (active *in* period N), rolling (active in N *or later*), cumulative (returned *at least once by* N; best for rare purchases).
+- **Metric:** customers retained %, revenue per cohort (LTV), orders per customer.
+
+### Pitfalls
+- Wrong customer ID → everyone looks like a one-time buyer.
+- Right censoring: recent cohorts haven't had time yet; don't interpret their later periods.
+- Incomplete calendar periods (exclude them).
+- Small cohorts swing a lot; show cohort sizes.
+- Calendar effects: Black Friday / holiday cohorts can behave differently.
+
+### Olist result
+Month-1 retention only 0.2–0.7% for every cohort, no improvement 2017 → 2018. December 2017 (post-Black Friday) weakest at 0.26%.
