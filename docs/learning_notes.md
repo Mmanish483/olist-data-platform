@@ -300,3 +300,39 @@ Then divide each cell by its cohort's period-0 count (pandas: `pivot.div(pivot[0
 
 ### Olist result
 Month-1 retention only 0.2–0.7% for every cohort, no improvement 2017 → 2018. December 2017 (post-Black Friday) weakest at 0.26%.
+
+
+---
+
+## Day 4 (part 3) — Deeper analysis techniques
+
+### Behavioral cohort: late first order → repeat purchases
+- Group customers by what happened on their first order (late vs on time), delivered first orders only.
+- Same observation window for everyone: first orders Jan 2017 – May 2018, return measured within 90 days.
+- Return = another order more than 1 day and up to 90 days later (same-day split baskets are not loyalty).
+- Trick: avg() of 0/1 values = percentage.
+- Result: 1.02% vs 1.32% overall; within SP 0.95% vs 1.45%. Consistent, but small numbers → test significance (Day 5).
+
+### Controlling for a factor
+- If another factor (e.g. region) could explain a result, repeat the comparison inside one group of that factor (SP only).
+- If the effect still appears, that factor doesn't explain it away.
+
+### Rate vs volume (prioritization)
+- Worst rate ≠ biggest problem. Priority = rate × volume.
+- AL: 21.5% late on 396 orders (about 85 late). RJ: 12.1% on 12,310 (about 1,490 late).
+- If RJ matched SP (4.5%), about 940 fewer late orders (about 14% of all late deliveries).
+
+### Metrics can mislead
+- "Late" depends on the promise. Promises are padded 9–21 days in every state.
+- Remote northern states look "rarely late" only because promises are 40–47 days; customers there wait the longest.
+
+### Pareto analysis (80/20)
+- Rank causes by effect, compute the cumulative share, see what share of causes produces most of the effect.
+- SQL: sum(x) over (order by x desc) = running total; sum(x) over () = grand total.
+- Don't assume 80/20; measure it. Use counts (volume), not rates.
+- Result: about 4% of sellers (134 of 3,095) cause 60% of late shipments → targeted seller programme.
+
+### Notebook tips
+- The output under a cell is its last line; check which cell you ran.
+- Shorten long IDs for display: df["seller_id"].str[:8].
+- Add value labels to bar charts: ax.bar_label(bars, fmt="%.1f%%").
