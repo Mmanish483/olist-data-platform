@@ -160,6 +160,59 @@ Data quality findings and decisions: see `docs/data_quality.md`.
 
 ---
 
+---
+
+## Day 3 — Star schema and marts
+
+### Concepts
+- OLTP = databases that run the business (normalized, many small tables). OLAP = databases for analysis (dimensional, star schema).
+- Data warehouse = central analytical database. Data mart = subset of it for one business area (e.g. sales).
+- ELT: load raw data first, then transform inside the warehouse with dbt.
+- Fact = events with measures you sum (orders, items). Dimension = context you filter / group by (customers, products, sellers, dates).
+- Star schema (flat dimensions) is preferred for BI. Snowflake schema = dimensions split into sub-dimensions (more joins).
+- Snowflake (the product) = a cloud data warehouse, like BigQuery, Redshift, Databricks, Fabric. Not related to the snowflake schema.
+- Measures: additive (revenue), semi-additive (balances), non-additive (rates, averages: recalculate, never sum).
+
+### Building the marts
+- State the grain first. fct_orders = 1 row per order; fct_order_items = 1 row per item.
+- Fan-out: joining a table with many rows per order onto orders multiplies rows and inflates totals. Fix: group by first, then join.
+- left join keeps every row; inner join drops unmatched rows (use only when that's intended).
+- coalesce(..., 0) or 'unknown' avoids empty values in dashboards.
+- qualify row_number() over (...) = 1 keeps one row per group (latest review, latest address).
+- A dimension can be built from a fact (dim_customers summarizes fct_orders).
+- Reconciliation: check row counts and totals against the source after every new fact table.
+
+### Models built
+| Model | Grain | Notes |
+|---|---|---|
+| fct_orders | 1 row per order | Totals, delivery days, is_late, late_cause (seller vs carrier), latest review |
+| fct_order_items | 1 row per item | Price, freight, is_shipped_late_by_seller |
+| dim_customers | 1 row per real person | Latest address, orders_count, is_repeat_customer |
+| dim_products | 1 row per product | English category from the seed, 'unknown' when missing |
+| dim_sellers | 1 row per seller | Sales and late_shipping_rate (counts stored too) |
+| dim_date | 1 row per day | Built with dbt_utils.date_spine |
+
+### dbt features learned
+- Packages: packages.yml + dbt deps (dbt_utils). Downloaded into dbt_packages/, not committed.
+- Macros: reusable SQL in macros/. {% %} = logic, {{ }} = output. dbt.datediff is cross-database (DuckDB and BigQuery).
+- Singular tests: SQL files in tests/; if the query returns rows, the test fails. Used for reconciliation and business rules.
+- dbt docs generate (builds the documentation) + dbt docs serve (opens it at localhost:8080) = documentation site + lineage graph.
+
+### Findings
+- 6.8% of delivered orders are late; average review 2.27 vs 4.29 for on-time orders.
+- Only 3.1% of customers place a second order.
+- 72% of late orders: seller shipped on time, delayed in transit. 28%: seller shipped late.
+- When the seller ships late, 20.8% of orders arrive late vs 5.4% when the seller is on time (about 4x).
+
+### Problems solved
+| Problem | Fix |
+|---|---|
+| "Nothing to do" for a model that exists | The file wasn't saved (empty model). Ctrl + S / turn on Auto Save |
+| Model in the wrong folder (dbt ls showed no ".staging") | Moved the file; check with dbt ls |
+| Duplicate test name error | A model was defined twice in YAML. Each model only once |
+| Notebook couldn't find the database | Notebook was in olist_dbt/analyses; moved it to analysis/ |
+| GitHub showed old notebook outputs | Run All → Save → commit |
+
 ## Day 4 (part 1) — Business analysis in a notebook
 
 - Jupyter notebook in VS Code: code + results + markdown notes. Kernel = .venv. Run a cell with Shift + Enter.
