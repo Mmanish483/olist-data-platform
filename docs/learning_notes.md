@@ -377,3 +377,20 @@ Month-1 retention only 0.2–0.7% for every cohort, no improvement 2017 → 2018
 
 ### Lesson
 Check numbers before sharing: I caught a wrong baseline in the sample size (1.0% instead of 1.3%).
+
+## Day 6 (part 1): Power BI model and planning
+
+- PBIP = report + semantic model saved as text files (TMDL/JSON), so Git can track changes.
+  Ignore `.pbi/cache.abf` and `.pbi/localSettings.json`.
+- Parameter `ExportFolder` holds the Parquet folder path; every query uses it.
+- Disabled Auto date/time; dim_date marked as date table; month_name sorted by month.
+- Relationships: 6, all many-to-one, single direction (dimension filters fact).
+- Keys hidden; averages, rates and labels set to Don't summarize.
+- 15 measures created at once in the TMDL view, in a `_Measures` table with folders
+  (Sales, Delivery, Sellers, Customers). Checked: Late % = 6.8%, Repeat Rate % = 3.1%.
+- Report-level filter: dim_date[date_day] from 1 Jan 2017 to 31 Aug 2018.
+- Theme file `dashboard/olist_theme.json`: dark blue = main colour, coral = highlight.
+- Mockup made before building: 3 pages (Overview, Delivery, Customers & sellers).
+  Each visual title states the finding, not just the metric name.
+- PL-300: this project covers modelling, DAX, visuals and RLS. Still to study:
+  Power Query, the Power BI Service (workspaces, apps, refresh, gateways), Copilot and Fabric basics.
