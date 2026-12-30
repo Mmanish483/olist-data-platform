@@ -1,0 +1,21 @@
+relationship AutoDetected_c0f9dace-2a05-4ff0-a9f2-ad719e03a526
+	fromColumn: fct_order_items.order_id
+	toColumn: fct_orders.order_id
+
+relationship AutoDetected_2e4c815a-4d10-463f-aaaf-5058156b23a8
+	fromColumn: fct_orders.customer_unique_id
+	toColumn: dim_customers.customer_unique_id
+
+relationship AutoDetected_653013ab-e16d-4c7a-a548-007d4fa4fe41
+	isActive: false
+	fromColumn: fct_order_items.customer_unique_id
+	toColumn: dim_customers.customer_unique_id
+
+relationship AutoDetected_e7545702-6d12-4ee6-ac5b-1668f4765e42
+	fromColumn: fct_order_items.product_id
+	toColumn: dim_products.product_id
+
+relationship AutoDetected_25533e8e-b741-43ed-9663-7e74eeea6131
+	fromColumn: fct_order_items.seller_id
+	toColumn: dim_sellers.seller_id
+

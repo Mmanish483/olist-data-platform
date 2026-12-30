@@ -1,0 +1,137 @@
+table dim_customers
+	lineageTag: 1734dd13-5046-4bb9-b050-c4a94d1c0fa3
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: e87c16a4-d55c-4dd1-bcbe-9a5d50df7616
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code_prefix
+		dataType: string
+		lineageTag: 56955c57-b3f1-405b-abc2-13b1a06d9de0
+		summarizeBy: none
+		sourceColumn: zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: df77ea03-3413-4034-8f6b-5bb0186ce99f
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 1710912b-012c-4fc3-ba12-dd2f5ce25fce
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 08014764-9a43-4617-94a6-0cc76f14413c
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c1ad6788-aaba-43e1-a119-ef6c68656651
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orders_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bb9ca38f-2916-4c40-88b7-6f4dfac34701
+		summarizeBy: sum
+		sourceColumn: orders_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4a23803d-75fc-437d-be53-05ceee7e9436
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_orders_count
+		dataType: double
+		lineageTag: 8f0f21c8-cfea-4f25-a4cb-68460d4caed5
+		summarizeBy: sum
+		sourceColumn: delivered_orders_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_orders_count
+		dataType: double
+		lineageTag: 28c60cbe-81cf-4df5-aa9b-20ee5a018af1
+		summarizeBy: sum
+		sourceColumn: late_orders_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_order_value
+		dataType: double
+		lineageTag: 2c5339fc-05e0-400d-849f-5e652e2730a5
+		summarizeBy: sum
+		sourceColumn: total_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_order_value
+		dataType: double
+		lineageTag: 695f3ee7-bd2e-4e93-a80c-d0438ccd1fdb
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_review_score
+		dataType: double
+		lineageTag: a5d0f04c-cb0e-4df0-977a-c8d2fb5c990e
+		summarizeBy: sum
+		sourceColumn: avg_review_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "dim_customers.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,111 @@
+table dim_products
+	lineageTag: 3dffce65-2d61-40c9-9f10-706078db5961
+
+	column product_id
+		dataType: string
+		lineageTag: a22361ba-1870-47a8-90dd-f721dc3e3aa7
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name_pt
+		dataType: string
+		lineageTag: 1cf913c1-95a9-449a-8628-17923d30ad23
+		summarizeBy: none
+		sourceColumn: category_name_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name_en
+		dataType: string
+		lineageTag: 40f9fafd-64c2-496a-902e-f554022f6b29
+		summarizeBy: none
+		sourceColumn: category_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_length
+		dataType: int64
+		formatString: 0
+		lineageTag: fcbf66f3-317d-4bc3-b9cc-4159a2c346ee
+		summarizeBy: none
+		sourceColumn: name_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column description_length
+		dataType: int64
+		formatString: 0
+		lineageTag: ade3457c-5dbd-498c-bb76-f0d93d15ec36
+		summarizeBy: none
+		sourceColumn: description_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column photos_count
+		dataType: int64
+		formatString: 0
+		lineageTag: cc8bf4f4-98b7-49dc-99eb-d751b748e041
+		summarizeBy: none
+		sourceColumn: photos_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 179a0c48-0b15-42a9-9573-bd81a2010c05
+		summarizeBy: none
+		sourceColumn: weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dccc585-444b-4eab-8c4d-0db68525ad12
+		summarizeBy: none
+		sourceColumn: length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c72edc9-5210-4151-9503-89c462cf26d7
+		summarizeBy: none
+		sourceColumn: height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: ca9831e4-7cd5-4e8f-b9a6-0813e4649e64
+		summarizeBy: none
+		sourceColumn: width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_cm3
+		dataType: int64
+		formatString: 0
+		lineageTag: 96855290-9758-42c3-8311-637925f45ade
+		summarizeBy: none
+		sourceColumn: volume_cm3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "dim_products.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,267 @@
+table fct_orders
+	lineageTag: 2f920118-e017-45f7-a6a4-a3d1841d05f6
+
+	column order_id
+		dataType: string
+		lineageTag: b047f79f-6f37-42b8-9ff8-a5fd515e7853
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 9c4146f1-5b43-4423-a103-fe8a1ba7e103
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: b84a0fcb-9479-4cab-a5fd-e9b584fc2d94
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 0e120408-aa62-4142-ad49-3cbd01d10960
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 187741a4-55ee-4e30-9afc-c65becb38699
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchased_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6bf3d4de-ea18-4b72-aa30-e331f7e2602b
+		summarizeBy: none
+		sourceColumn: purchased_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a13348d4-27a7-4496-ab6b-9b901503a7d7
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 228dd793-0391-4d78-a919-a64e8b104ca6
+		summarizeBy: none
+		sourceColumn: approved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ee43d3f9-d4a8-42b5-a8dd-d3102522be56
+		summarizeBy: none
+		sourceColumn: shipped_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fb3e69ad-bf7c-405f-a26c-596737ffc4c2
+		summarizeBy: none
+		sourceColumn: delivered_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ec5569aa-6d9e-47e0-bf99-6ea94906c762
+		summarizeBy: none
+		sourceColumn: estimated_delivery_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 67bf10e5-8356-4db8-be70-523f7e723e39
+		summarizeBy: none
+		sourceColumn: shipping_limit_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column items_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 92d534c7-32cb-4551-b829-0bc73eea4cbf
+		summarizeBy: sum
+		sourceColumn: items_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column products_value
+		dataType: double
+		lineageTag: 9967866d-b181-42c9-a7a7-02e9dd667ff9
+		summarizeBy: sum
+		sourceColumn: products_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 4b89bef6-f338-45fa-8907-6734c1435481
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_value
+		dataType: double
+		lineageTag: 24c8e0fe-fdb0-47f4-b52c-7bd45a0f85f2
+		summarizeBy: sum
+		sourceColumn: order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payments_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d46bcead-50db-4a70-94b9-86ca2233a96b
+		summarizeBy: sum
+		sourceColumn: payments_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column paid_amount
+		dataType: double
+		lineageTag: 3f9cd91f-ee3a-4f1d-9f61-46093b3de0ae
+		summarizeBy: sum
+		sourceColumn: paid_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4cf770f8-f1e2-4ee9-ab9d-ea6a09bf052a
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 80a38942-e82c-4445-bd1d-88da24df61bc
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c6b92b10-a7f5-45c5-9645-173d49b46593
+		summarizeBy: sum
+		sourceColumn: delivery_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8ede597a-eff7-4060-a510-3274397b2779
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_handling_days
+		dataType: int64
+		formatString: 0
+		lineageTag: de17bba3-e6dd-4329-872c-db0d092622b8
+		summarizeBy: sum
+		sourceColumn: seller_handling_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_transit_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e6aaf009-0536-420f-9a08-aa25dd5ef386
+		summarizeBy: sum
+		sourceColumn: carrier_transit_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_shipped_late_by_seller
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bb3cfee9-974b-4bdf-9b9b-ff4f705021c1
+		summarizeBy: none
+		sourceColumn: is_shipped_late_by_seller
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: e709797e-770a-454e-beb1-718cc1d944fd
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7c26f2c3-9096-47ad-a753-315136bbf575
+		summarizeBy: none
+		sourceColumn: has_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_cause
+		dataType: string
+		lineageTag: 379e48ec-74c0-4869-8da2-45ecdeade10d
+		summarizeBy: none
+		sourceColumn: late_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_orders = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "fct_orders.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

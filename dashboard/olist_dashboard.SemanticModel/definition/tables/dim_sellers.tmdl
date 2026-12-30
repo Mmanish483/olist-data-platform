@@ -1,0 +1,127 @@
+table dim_sellers
+	lineageTag: bb0f73f2-567a-4687-9a3c-1071997e10b0
+
+	column seller_id
+		dataType: string
+		lineageTag: 245455ed-751a-4cfd-97ef-554667a1ec4c
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code_prefix
+		dataType: string
+		lineageTag: a78910df-0a9f-45f8-8499-bb23c9dfedbe
+		summarizeBy: none
+		sourceColumn: zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: e9200749-117a-4fd6-aa1c-404b6e9f7091
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: dbc0b61b-f128-4c90-a017-4f58457a40bf
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column items_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 73ffe763-2f87-413a-a0c2-73d8970e38db
+		summarizeBy: sum
+		sourceColumn: items_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 16d3c66d-c59f-40e3-8f31-b9b71bc3bdfb
+		summarizeBy: sum
+		sourceColumn: orders_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_item_price
+		dataType: double
+		lineageTag: 3b1a870d-1605-4402-8b47-a92611f61877
+		summarizeBy: sum
+		sourceColumn: total_item_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_sale_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e18c2d52-fe9a-4e6c-88b9-c20684ef6dce
+		summarizeBy: none
+		sourceColumn: first_sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_sale_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c465f0d0-5a21-463e-b65d-b78f54ac5d39
+		summarizeBy: none
+		sourceColumn: last_sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column items_shipped
+		dataType: double
+		lineageTag: a5ce1df0-5672-471d-9484-b477cc0297f0
+		summarizeBy: sum
+		sourceColumn: items_shipped
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column items_shipped_late
+		dataType: double
+		lineageTag: 3736467e-6032-4eb2-bc12-ba6628c3b057
+		summarizeBy: sum
+		sourceColumn: items_shipped_late
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_shipping_rate
+		dataType: double
+		lineageTag: eea5c5dd-10e2-44f2-bba7-6b8bee6c83e0
+		summarizeBy: sum
+		sourceColumn: late_shipping_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_sellers = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "dim_sellers.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

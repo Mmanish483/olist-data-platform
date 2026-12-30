@@ -231,3 +231,7 @@ logs/
 dbt_packages/
 .env
 exports/
+
+# Power BI local files (cache contains data; settings are personal)
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
