@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 626.467200935531,
-            "y": -50
+            "x": 516.467200935531,
+            "y": 45
           },
           "nodeIndex": "dim_customers",
           "nodeLineageTag": "1734dd13-5046-4bb9-b050-c4a94d1c0fa3",
@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 1087.354768360392,
-            "y": 339.88694392051309
+            "x": 511.95475920511853,
+            "y": 369.88694392051309
           },
           "nodeIndex": "dim_date",
           "nodeLineageTag": "a6fb1cf7-c61f-4cc7-b9a1-6e425ad6171f",
@@ -36,8 +36,8 @@
         },
         {
           "location": {
-            "x": 238.73691229922144,
-            "y": 629.77388784102618
+            "x": 0,
+            "y": 371.77388784102618
           },
           "nodeIndex": "dim_products",
           "nodeLineageTag": "3dffce65-2d61-40c9-9f10-706078db5961",
@@ -49,8 +49,8 @@
         },
         {
           "location": {
-            "x": 50,
-            "y": 279.47190677766952
+            "x": 0,
+            "y": 20.471906777669517
           },
           "nodeIndex": "dim_sellers",
           "nodeLineageTag": "bb0f73f2-567a-4687-9a3c-1071997e10b0",
@@ -62,8 +62,8 @@
         },
         {
           "location": {
-            "x": 342.33173982885967,
-            "y": 279.55520421285627
+            "x": 263.33173982885967,
+            "y": 36
           },
           "nodeIndex": "fct_order_items",
           "nodeLineageTag": "a11e0bb1-e93b-41a8-b168-d44af8cbf648",
@@ -75,14 +75,27 @@
         },
         {
           "location": {
-            "x": 853.35476836039209,
-            "y": 300.12657394859457
+            "x": 250.35476836039209,
+            "y": 371.12657394859457
           },
           "nodeIndex": "fct_orders",
           "nodeLineageTag": "2f920118-e017-45f7-a6a4-a3d1841d05f6",
           "size": {
             "height": 300,
             "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 759.467200935531,
+            "y": 123.96329612957072
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "bc227ce0-2163-4af1-bd36-1af583724d32",
+          "size": {
+            "height": 145,
+            "width": 180
           },
           "zIndex": 0
         }

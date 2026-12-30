@@ -1,8 +1,10 @@
 table dim_date
 	lineageTag: a6fb1cf7-c61f-4cc7-b9a1-6e425ad6171f
+	dataCategory: Time
 
 	column date_day
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: 930bbd38-e77e-417a-86e7-b5dc5a7fbead
 		summarizeBy: none
@@ -16,34 +18,37 @@ table dim_date
 		dataType: int64
 		formatString: 0
 		lineageTag: 51a0aff7-0e0f-45cc-bc95-c7ef4762f5a7
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column quarter
 		dataType: int64
 		formatString: 0
 		lineageTag: 3891ac2b-7f3c-4899-8614-8d1f28d8db68
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: quarter
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column month
 		dataType: int64
 		formatString: 0
 		lineageTag: a8e3c12a-cee2-43be-bbed-8c5e8fe7a572
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: month
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column month_name
 		dataType: string
 		lineageTag: 3296b211-734e-4de6-b481-a013abfb1cee
 		summarizeBy: none
 		sourceColumn: month_name
+		sortByColumn: month
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -59,25 +64,28 @@ table dim_date
 		dataType: int64
 		formatString: 0
 		lineageTag: 40fdf900-0d46-48f1-92f2-c0673605bb4d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: week_of_year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column day_of_week
 		dataType: int64
 		formatString: 0
 		lineageTag: 2c0bc566-0949-4542-98fd-d81f1a106e07
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: day_of_week
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column day_name
 		dataType: string
 		lineageTag: bbb3008e-ab2b-4218-9af9-24ef72018304
 		summarizeBy: none
 		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

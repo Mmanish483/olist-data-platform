@@ -3,25 +3,34 @@ table fct_orders
 
 	column order_id
 		dataType: string
+		isHidden
 		lineageTag: b047f79f-6f37-42b8-9ff8-a5fd515e7853
 		summarizeBy: none
 		sourceColumn: order_id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column customer_id
 		dataType: string
+		isHidden
 		lineageTag: 9c4146f1-5b43-4423-a103-fe8a1ba7e103
 		summarizeBy: none
 		sourceColumn: customer_id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column customer_unique_id
 		dataType: string
+		isHidden
 		lineageTag: b84a0fcb-9479-4cab-a5fd-e9b584fc2d94
 		summarizeBy: none
 		sourceColumn: customer_unique_id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -52,10 +61,13 @@ table fct_orders
 
 	column order_date
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: a13348d4-27a7-4496-ab6b-9b901503a7d7
 		summarizeBy: none
 		sourceColumn: order_date
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

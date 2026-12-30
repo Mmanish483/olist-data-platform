@@ -106,20 +106,20 @@ table dim_customers
 	column avg_order_value
 		dataType: double
 		lineageTag: 695f3ee7-bd2e-4e93-a80c-d0438ccd1fdb
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: avg_order_value
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column avg_review_score
 		dataType: double
 		lineageTag: a5d0f04c-cb0e-4df0-977a-c8d2fb5c990e
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: avg_review_score
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

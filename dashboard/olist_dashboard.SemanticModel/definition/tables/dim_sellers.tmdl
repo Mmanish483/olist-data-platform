@@ -106,10 +106,10 @@ table dim_sellers
 	column late_shipping_rate
 		dataType: double
 		lineageTag: eea5c5dd-10e2-44f2-bba7-6b8bee6c83e0
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: late_shipping_rate
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
