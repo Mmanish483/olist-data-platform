@@ -1,11 +1,104 @@
 table _Measures
 	lineageTag: bc227ce0-2163-4af1-bd36-1af583724d32
 
+	/// Number of orders in the current context.
+	measure Orders = COUNTROWS(fct_orders)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 8c5b141f-b682-425e-ac02-8027b3ee6a12
+
+	/// Total order value (products + freight), in BRL.
+	measure Revenue = SUM(fct_orders[order_value])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 77a76612-f676-407d-99f3-0db91093387e
+
+	/// Average value of an order, in BRL.
+	measure 'Avg Order Value' = DIVIDE([Revenue], [Orders])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 56596946-9d8c-498a-8d2a-ef4576296388
+
+	/// Number of distinct real customers (customer_unique_id).
+	measure Customers = DISTINCTCOUNT(fct_orders[customer_unique_id])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 6c392859-c9d1-4e0c-8298-e8678d42a09a
+
+	/// Orders that reached the customer.
+	measure 'Delivered Orders' = CALCULATE([Orders], fct_orders[is_delivered] = TRUE())
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: ac4803c6-3620-4702-af57-0828a2dba2b7
+
+	/// Delivered orders that arrived after the promised date.
+	measure 'Late Orders' = CALCULATE([Orders], fct_orders[is_late] = TRUE())
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: d5210ccb-c183-49f7-9cbb-ff54b7626055
+
+	/// Share of delivered orders that arrived after the promised date.
+	measure 'Late %' = DIVIDE([Late Orders], [Delivered Orders])
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 022da121-3903-4b76-bfc4-8e99a30b49a3
+
+	/// Average days from purchase to delivery (delivered orders only).
+	measure 'Avg Delivery Days' = AVERAGE(fct_orders[delivery_days])
+		formatString: #,0.0
+		displayFolder: Delivery
+		lineageTag: 18b7dd5d-e917-42d9-80e8-9f17833fbc35
+
+	/// Average review score (1-5) of orders with a review.
+	measure 'Avg Review Score' = AVERAGE(fct_orders[review_score])
+		formatString: 0.00
+		displayFolder: Delivery
+		lineageTag: eb09867d-aef5-42ce-ba3f-f46f9968a2fe
+
+	/// Late orders where the seller shipped on time (delay in transit).
+	measure 'Carrier Late Orders' = CALCULATE([Orders], fct_orders[late_cause] = "carrier_late")
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 88575493-3d45-45d1-9299-5e3db659d7ed
+
+	/// Late orders where the seller shipped after the deadline.
+	measure 'Seller Late Orders' = CALCULATE([Orders], fct_orders[late_cause] = "seller_late")
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 8cfdf54b-413a-4b09-8e22-24b65bdcb928
+
+	/// Number of items sold.
+	measure 'Items Sold' = COUNTROWS(fct_order_items)
+		formatString: #,0
+		displayFolder: Sellers
+		lineageTag: 63b32318-0549-4ff7-bc97-c59f2e62a194
+
+	/// Share of shipped items that the seller handed to the carrier after the deadline.
+	measure 'Items Shipped Late %' = DIVIDE(CALCULATE(COUNTROWS(fct_order_items), fct_order_items[is_shipped_late_by_seller] = TRUE()), CALCULATE(COUNTROWS(fct_order_items), NOT ISBLANK(fct_order_items[shipped_at])))
+		formatString: 0.0%
+		displayFolder: Sellers
+		lineageTag: a7e25e7d-5999-48fe-ab69-cfc5c7bdc998
+
+	/// Customers who placed more than one order.
+	measure 'Repeat Customers' = CALCULATE(COUNTROWS(dim_customers), dim_customers[is_repeat_customer] = TRUE())
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: e3afbcf1-0236-4556-9445-578d7c076bae
+
+	/// Share of customers who placed more than one order.
+	measure 'Repeat Rate %' = DIVIDE([Repeat Customers], COUNTROWS(dim_customers))
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: cc2f8ed5-8b44-4e77-a29d-183dfb837a42
+
 	column Column1
 		dataType: string
+		isHidden
 		lineageTag: 41ff14ff-bcbf-486b-b526-c1da7a6f4f73
 		summarizeBy: none
 		sourceColumn: Column1
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

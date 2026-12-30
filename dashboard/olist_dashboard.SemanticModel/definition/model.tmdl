@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["ExportFolder","fct_orders","fct_order_items","dim_customers","dim_products","dim_sellers","dim_date","_Measures"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
 
 ref table fct_orders
 ref table fct_order_items
