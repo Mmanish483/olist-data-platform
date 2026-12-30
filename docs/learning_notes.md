@@ -336,3 +336,44 @@ Month-1 retention only 0.2–0.7% for every cohort, no improvement 2017 → 2018
 - The output under a cell is its last line; check which cell you ran.
 - Shorten long IDs for display: df["seller_id"].str[:8].
 - Add value labels to bar charts: ax.bar_label(bars, fmt="%.1f%%").
+
+---
+
+## Day 5 — Statistics, experiments and recommendations
+
+### When to test
+- Comparing groups + (small gap, small sample, or a decision depends on it) → test before concluding.
+- Percentages / yes-no outcomes → chi-square. Averages → t-test. 3+ group averages → ANOVA. Two numbers → correlation.
+
+### Chi-square test
+- Assume no effect → compute expected counts (same overall rate for both groups) → compare with observed.
+- Sum of (observed − expected)² / expected = chi-square value → p-value.
+- Python: from scipy.stats import chi2_contingency; chi2_contingency([[a, b], [c, d]]).
+
+### p-value
+- Chance of seeing a gap this big if there were no real effect.
+- Below 0.05 = statistically significant. Not significant ≠ no effect; it means not enough evidence.
+- Not the size of the effect, not the probability the result is true.
+- Result: late first order → return 1.02% vs 1.32%, p = 0.066 (all states); SP p = 0.161 → signal, not proof.
+
+### A/B testing
+- Random split into control (A) and treatment (B) → the only way to prove cause and effect.
+- My late vs on-time analysis is observational (not randomized), so I can't prove causation.
+- Design: hypothesis, metric, minimum detectable effect, alpha (5%), power (80%) → sample size.
+- Rare outcomes need big samples: 1.0% → 1.3% needs about 40,000 customers; only about 335 late-first-order customers per month → about 10 years.
+- Fix: test on a bigger audience (all first-time customers, about 4,400/month) or use a more frequent metric.
+- Match the baseline to the tested group: all first-time customers have about 1.3% → 1.3% → 2.0% needs about 10,400 customers (about 2.4 months).
+
+### Impact in money
+- Revenue in late orders: 1.15M BRL (7.5% of delivered revenue; late orders slightly more valuable than average).
+- Repeat customer = about 162 BRL extra (about one more order).
+- Scenario: repeat rate 3.1% → 5% = about +290,000 BRL over 20 months (about 2% of revenue). Assumption stated.
+
+### Findings and recommendations
+- Finding = one clear sentence with a number + evidence + confidence.
+- Recommendation = action (verb) + who + how to measure, linked to a finding.
+- Summary first (written last); limitations at the end.
+- My 3 recommendations: fix delivery in RJ first; targeted programme for the ~134 late-shipping sellers; A/B test a retention offer on first-time customers.
+
+### Lesson
+Check numbers before sharing: I caught a wrong baseline in the sample size (1.0% instead of 1.3%).
