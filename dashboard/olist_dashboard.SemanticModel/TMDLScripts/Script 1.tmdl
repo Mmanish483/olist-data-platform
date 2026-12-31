@@ -78,7 +78,21 @@ createOrReplace
 			formatString: 0.0%
 			displayFolder: Customers
 
+		measure 'Late Revenue' = CALCULATE([Revenue], fct_orders[is_late] = TRUE())
+			formatString: #,0
+			displayFolder: Sales
+
+		measure 'Delivered Revenue' = CALCULATE([Revenue], fct_orders[is_delivered] = TRUE())
+			formatString: #,0
+			displayFolder: Sales
+
+		measure 'Late Revenue %' = DIVIDE([Late Revenue], [Delivered Revenue])
+			formatString: 0.0%
+			displayFolder: Sales
  
+		measure 'Selected Period' = "Period: " & FORMAT(MIN(dim_date[date_day]), "d mmm yyyy") & " – " & FORMAT(MAX(dim_date[date_day]), "d mmm yyyy")
+			displayFolder: Labels
+
 
 		column Column1
 			dataType: string
