@@ -585,16 +585,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "category": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.736
-			          }
-			        },
-			        {
 			          "importance": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -636,6 +626,16 @@ cultureInfo en-US
 			        },
 			        {
 			          "order class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "order grade": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -3262,16 +3262,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "category": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.736
-			          }
-			        },
-			        {
 			          "importance": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -3313,6 +3303,16 @@ cultureInfo en-US
 			        },
 			        {
 			          "order class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "order grade": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -5842,6 +5842,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -9459,6 +9469,26 @@ cultureInfo en-US
 			        },
 			        {
 			          "Items shipped late": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "This seller": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Late shipping %": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -13314,6 +13344,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.582
 			          }
+			        },
+			        {
+			          "Revenue (BRL)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -13445,6 +13485,16 @@ cultureInfo en-US
 			        {
 			          "items shipped late % all sellers": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "All sellers": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -14154,6 +14204,105 @@ cultureInfo en-US
 			    }
 			  },
 			  "Relationships": {
+			    "fct_order_item_has_entity__measure_items_shipped_late__all_sellers": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_order_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_order_item": {
+			          "Target": {
+			            "Entity": "fct_order_item"
+			          }
+			        },
+			        "entity__measure.items_shipped_late__all_sellers": {
+			          "Target": {
+			            "Entity": "entity__measure.items_shipped_late__all_sellers"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_order_item"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.items_shipped_late__all_sellers"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_order_items_have_items_shipped_late__all_sellers"
+			        }
+			      ]
+			    },
+			    "fct_order_item_has_entity__measure_seller_orders": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_order_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_order_item": {
+			          "Target": {
+			            "Entity": "fct_order_item"
+			          }
+			        },
+			        "entity__measure.seller_orders": {
+			          "Target": {
+			            "Entity": "entity__measure.seller_orders"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_order_item"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.seller_orders"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_order_items_have_seller_orders"
+			        }
+			      ]
+			    },
+			    "fct_order_item_has_entity__measure_item_revenue": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_order_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_order_item": {
+			          "Target": {
+			            "Entity": "fct_order_item"
+			          }
+			        },
+			        "entity__measure.item_revenue": {
+			          "Target": {
+			            "Entity": "entity__measure.item_revenue"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_order_item"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.item_revenue"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_order_items_have_item_revenue"
+			        }
+			      ]
+			    },
 			    "dim_sellers_has_entity__measure_seller_title": {
 			      "Binding": {
 			        "ConceptualEntity": "dim_sellers"
@@ -19551,105 +19700,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "dim_sellers_have_fct_order_items"
-			        }
-			      ]
-			    },
-			    "fct_order_item_has_entity__measure_item_revenue": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_order_items"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_order_item": {
-			          "Target": {
-			            "Entity": "fct_order_item"
-			          }
-			        },
-			        "entity__measure.item_revenue": {
-			          "Target": {
-			            "Entity": "entity__measure.item_revenue"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_order_item"
-			            },
-			            "Object": {
-			              "Role": "entity__measure.item_revenue"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fct_order_items_have_item_revenue"
-			        }
-			      ]
-			    },
-			    "fct_order_item_has_entity__measure_seller_orders": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_order_items"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_order_item": {
-			          "Target": {
-			            "Entity": "fct_order_item"
-			          }
-			        },
-			        "entity__measure.seller_orders": {
-			          "Target": {
-			            "Entity": "entity__measure.seller_orders"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_order_item"
-			            },
-			            "Object": {
-			              "Role": "entity__measure.seller_orders"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fct_order_items_have_seller_orders"
-			        }
-			      ]
-			    },
-			    "fct_order_item_has_entity__measure_items_shipped_late__all_sellers": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_order_items"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_order_item": {
-			          "Target": {
-			            "Entity": "fct_order_item"
-			          }
-			        },
-			        "entity__measure.items_shipped_late__all_sellers": {
-			          "Target": {
-			            "Entity": "entity__measure.items_shipped_late__all_sellers"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_order_item"
-			            },
-			            "Object": {
-			              "Role": "entity__measure.items_shipped_late__all_sellers"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "fct_order_items_have_items_shipped_late__all_sellers"
 			        }
 			      ]
 			    },

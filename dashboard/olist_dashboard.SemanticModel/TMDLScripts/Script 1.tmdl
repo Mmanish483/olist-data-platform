@@ -69,7 +69,7 @@ createOrReplace
 			displayFolder: Sellers
 
 		/// Share of shipped items that the seller handed to the carrier after the deadline.
-		measure 'Items Shipped Late %' = DIVIDE(CALCULATE(COUNTROWS(fct_order_items), fct_order_items[is_shipped_late_by_seller] = TRUE()), CALCULATE(COUNTROWS(fct_order_items), NOT ISBLANK(fct_order_items[shipped_at])))
+		measure 'Items Shipped Late %' = DIVIDE(CALCULATE(COUNTROWS(fct_order_items), fct_order_items[is_shipped_late_by_seller] = TRUE()) + 0, CALCULATE(COUNTROWS(fct_order_items), NOT ISBLANK(fct_order_items[shipped_at])))
 			formatString: 0.0%
 			displayFolder: Sellers
 
