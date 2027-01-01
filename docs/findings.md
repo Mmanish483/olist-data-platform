@@ -37,3 +37,5 @@
 - **What:** run an A/B test: randomly give half of first-time customers a voucher for their next order (with an apology message when the first order was late). Testing on all first-time customers (about 4,400 per month) makes the test feasible in months; testing only late-first-order customers would take years.
 - **Who:** marketing / CRM team, with analytics.
 - **Measure:** 90-day repeat rate, from about 1.3% today; a detectable improvement to 1.5% needs about 15,500 customers (about 3.5 months).
+
+If the seller ships late, the order arrives late 21.1% of the time, vs 5.4% when the seller ships on time (about 4× the risk; delivered orders, Jan 2017–Aug 2018).

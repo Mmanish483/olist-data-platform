@@ -1,0 +1,26 @@
+table 'RJ Target Late %'
+	lineageTag: cc0bdbf4-1056-4ffb-ad76-15356a6150b5
+
+	measure 'RJ Target Late % Value' = SELECTEDVALUE('RJ Target Late %'[RJ Target Late %], 0.045)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7888cd5b-5753-419a-b988-2997e58c2f30
+
+	column 'RJ Target Late %'
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d3d8193f-e582-4f8f-8e4f-38ff8c219032
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'RJ Target Late %' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.15, 0.005)
+
+	annotation PBI_Id = 0613c0b3b8274ef197ef764dcf0593c6
+

@@ -112,6 +112,33 @@ createOrReplace
 			formatString: 0.00
 			displayFolder: Delivery
 
+		measure 'State Color' = SWITCH(SELECTEDVALUE(fct_orders[customer_state]), "RJ", "#E07A5F", "SP", "#1F4E79", "#9FB7D8")
+			displayFolder: Colors
+
+		measure 'Carrier Share of Late' = DIVIDE([Carrier Late Orders], [Late Orders])
+			formatString: 0%
+			displayFolder: Delivery
+
+		measure 'Seller Share of Late' = DIVIDE([Seller Late Orders], [Late Orders])
+			formatString: 0%
+			displayFolder: Delivery
+
+		measure 'Late % If Seller Ships Late' = CALCULATE([Late %], fct_orders[is_shipped_late_by_seller] = TRUE())
+			formatString: 0.0%
+			displayFolder: Delivery
+
+		measure 'Late % If Seller Ships On Time' = CALCULATE([Late %], fct_orders[is_shipped_late_by_seller] = FALSE())
+			formatString: 0.0%
+			displayFolder: Delivery
+
+		measure 'RJ Avoidable Late Orders' = VAR RJDelivered = CALCULATE([Delivered Orders], fct_orders[customer_state] = "RJ") VAR RJLate = CALCULATE([Late Orders], fct_orders[customer_state] = "RJ") VAR Target = [RJ Target Late % Value] RETURN MAX(RJLate - RJDelivered * Target, 0)
+			formatString: #,0
+			displayFolder: Scenario
+
+		measure 'RJ Avoidable Share' = DIVIDE([RJ Avoidable Late Orders], [Late Orders])
+			formatString: 0%
+			displayFolder: Scenario
+
 		column Column1
 			dataType: string
 			lineageTag: 41ff14ff-bcbf-486b-b526-c1da7a6f4f73
