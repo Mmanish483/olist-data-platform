@@ -5,7 +5,7 @@
     "x": 1597,
     "y": 150,
     "z": 3006,
-    "height": 140,
+    "height": 170,
     "width": 289,
     "tabOrder": 3006
   },
@@ -74,6 +74,20 @@
           "selector": {
             "id": "default"
           }
+        },
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Review Score"
+          }
         }
       ],
       "label": [
@@ -100,6 +114,97 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Review Late"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Measures.Avg Review Score",
+            "id": "field-690c5ff7-4f6d-a1f4-a172-b4ec1aea09a3",
+            "order": 0
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'late orders score'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Review Score",
+            "id": "field-690c5ff7-4f6d-a1f4-a172-b4ec1aea09a3"
+          }
+        }
+      ],
+      "referenceLabelValue": [
+        {
+          "properties": {
+            "valueFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Review Score",
+            "id": "field-690c5ff7-4f6d-a1f4-a172-b4ec1aea09a3"
           }
         }
       ]

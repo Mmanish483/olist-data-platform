@@ -1,0 +1,48 @@
+table 'Time Intelligence'
+	lineageTag: c2960d5f-2e07-4092-9639-253825029125
+
+	calculationGroup
+
+		calculationItem Current = SELECTEDMEASURE()
+
+		calculationItem 'Previous Year' = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(dim_date[date_day]))
+
+		calculationItem YoY =
+				
+				VAR AnalysisStart = DATE(2017, 1, 1)
+				VAR CurrentValue = SELECTEDMEASURE()
+				VAR PreviousValue = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(dim_date[date_day]))
+				VAR PreviousStart = CALCULATE(MIN(dim_date[date_day]), SAMEPERIODLASTYEAR(dim_date[date_day]))
+				RETURN IF(PreviousStart >= AnalysisStart, CurrentValue - PreviousValue)
+
+		calculationItem 'YoY %' =
+				
+				VAR AnalysisStart = DATE(2017, 1, 1)
+				VAR CurrentValue = SELECTEDMEASURE()
+				VAR PreviousValue = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(dim_date[date_day]))
+				VAR PreviousStart = CALCULATE(MIN(dim_date[date_day]), SAMEPERIODLASTYEAR(dim_date[date_day]))
+				RETURN IF(PreviousStart >= AnalysisStart, DIVIDE(CurrentValue - PreviousValue, PreviousValue))
+
+			formatStringDefinition = "0.0%"
+
+	column Period
+		dataType: string
+		lineageTag: ce0a5c87-2d6f-4753-9b0e-478ebcd840b5
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 617a5f15-3106-4b18-aba1-cb4082b759d1
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time Intelligence' = calculationGroup
+		mode: import
+

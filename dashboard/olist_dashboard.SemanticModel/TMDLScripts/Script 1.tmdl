@@ -93,6 +93,24 @@ createOrReplace
 		measure 'Selected Period' = "Period: " & FORMAT(MIN(dim_date[date_day]), "d mmm yyyy") & " – " & FORMAT(MAX(dim_date[date_day]), "d mmm yyyy")
 			displayFolder: Labels
 
+		measure 'Revenue YoY %' = VAR LatestYear = YEAR(MAX(dim_date[date_day])) RETURN CALCULATE([Revenue], 'Time Intelligence'[Period] = "YoY %", dim_date[year] = LatestYear)
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: Growth
+
+		measure 'Orders YoY %' = VAR LatestYear = YEAR(MAX(dim_date[date_day])) RETURN CALCULATE([Orders], 'Time Intelligence'[Period] = "YoY %", dim_date[year] = LatestYear)
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: Growth
+
+		measure 'Revenue YoY Color' = IF([Revenue YoY %] >= 0, "#2E7D5B", "#B6462A")
+			displayFolder: Colors
+
+		measure 'Orders YoY Color' = IF([Orders YoY %] >= 0, "#2E7D5B", "#B6462A")
+			displayFolder: Colors
+
+
+		measure 'Avg Review Late' = CALCULATE([Avg Review Score], fct_orders[is_late] = TRUE())
+			formatString: 0.00
+			displayFolder: Delivery
 
 		column Column1
 			dataType: string
