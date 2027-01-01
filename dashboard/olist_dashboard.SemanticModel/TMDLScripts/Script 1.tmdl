@@ -43,6 +43,11 @@ createOrReplace
 			formatString: #,0.0
 			displayFolder: Delivery
 
+		/// Average delivery days for the seller(s) in the filter (virtual relationship via TREATAS).
+		measure 'Seller Avg Delivery Days' = CALCULATE([Avg Delivery Days], TREATAS(VALUES(fct_order_items[order_id]), fct_orders[order_id]))
+			formatString: #,0.0
+			displayFolder: Sellers
+
 		/// Average review score (1-5) of orders with a review.
 		measure 'Avg Review Score' = AVERAGE(fct_orders[review_score])
 			formatString: 0.00
@@ -146,6 +151,29 @@ createOrReplace
 		measure 'Avg Promise Buffer' = [Avg Promised Days] - [Avg Delivery Days]
 			formatString: 0.0
 			displayFolder: Delivery
+
+		measure 'Seller Title' = VAR SellerId = SELECTEDVALUE(dim_sellers[seller_id]) RETURN IF(ISBLANK(SellerId), "Seller scorecard", "Seller " & LEFT(SellerId, 8))
+			displayFolder: Labels
+
+		measure 'Item Revenue' = SUM(fct_order_items[item_price])
+			formatString: #,0
+			displayFolder: Sellers
+
+		measure 'Seller Orders' = DISTINCTCOUNT(fct_order_items[order_id])
+			formatString: #,0
+			displayFolder: Sellers
+
+		measure 'Items Shipped Late % All Sellers' = CALCULATE([Items Shipped Late %], REMOVEFILTERS(dim_sellers))
+			formatString: 0.0%
+			displayFolder: Sellers
+
+		measure 'Seller Revenue Share' = DIVIDE([Item Revenue], CALCULATE([Item Revenue], REMOVEFILTERS(dim_sellers)))
+			formatString: 0.00%
+			displayFolder: Sellers
+
+		measure 'Avg Delivery Days All Sellers' = CALCULATE([Seller Avg Delivery Days], REMOVEFILTERS(dim_sellers))
+			formatString: #,0.0
+			displayFolder: Sellers
 
 		column Column1
 			dataType: string
