@@ -138,4 +138,27 @@ final as (
 
 )
 
-select * from final
+, with_cohort as (
+
+    select
+        *,
+        cast(date_trunc('month', min(order_date) over (partition by customer_unique_id)) as date) as first_order_month,
+        cast(date_trunc('month', order_date) as date) as order_month
+    from final
+
+)
+
+select
+    *,
+    case late_cause
+        when 'on_time'      then 'On time'
+        when 'carrier_late' then 'Carrier late'
+        when 'seller_late'  then 'Seller late'
+    end as late_cause_label,
+    case late_cause
+        when 'on_time'      then 1
+        when 'carrier_late' then 2
+        when 'seller_late'  then 3
+    end as late_cause_sort,
+    {{ dbt.datediff('first_order_month', 'order_month', 'month') }} as months_since_first_order
+from with_cohort

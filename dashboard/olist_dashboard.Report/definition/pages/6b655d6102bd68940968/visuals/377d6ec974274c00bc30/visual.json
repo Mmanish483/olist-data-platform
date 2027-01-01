@@ -4,10 +4,10 @@
   "position": {
     "x": 32,
     "y": 730,
-    "z": 3008,
+    "z": 11000,
     "height": 300,
     "width": 916,
-    "tabOrder": 3008
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -23,11 +23,11 @@
                       "Entity": "fct_orders"
                     }
                   },
-                  "Property": "late_cause"
+                  "Property": "late_cause_label"
                 }
               },
-              "queryRef": "fct_orders.late_cause",
-              "nativeQueryRef": "late_cause",
+              "queryRef": "fct_orders.late_cause_label",
+              "nativeQueryRef": "late_cause_label",
               "active": true
             }
           ]
@@ -146,6 +146,88 @@
                     "Right": {
                       "Literal": {
                         "Value": "'seller_late'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E07A5F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "fct_orders"
+                          }
+                        },
+                        "Property": "late_cause_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Carrier late'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E07A5F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "fct_orders"
+                          }
+                        },
+                        "Property": "late_cause_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Seller late'"
                       }
                     }
                   }
@@ -452,20 +534,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f0667f82b99da030a741",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Avg Review Score"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "75e5090b07a86c3e0474",
         "field": {
           "Column": {
@@ -521,6 +589,7 @@
             }
           ]
         },
+        "howCreated": "User",
         "objects": {
           "general": [
             {
@@ -536,6 +605,34 @@
             }
           ]
         }
+      },
+      {
+        "name": "58e6d748e7617cc970db",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Review Score"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "daab9178d382361a735a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fct_orders"
+              }
+            },
+            "Property": "late_cause_label"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

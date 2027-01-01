@@ -265,6 +265,57 @@ table fct_orders
 
 		annotation SummarizationSetBy = Automatic
 
+	column first_order_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 18a92320-3bb7-4324-9b84-e9b43766f50d
+		summarizeBy: none
+		sourceColumn: first_order_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1d4b4be-3be3-4f05-bed3-e8c2fb61dcf3
+		summarizeBy: none
+		sourceColumn: order_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column late_cause_label
+		dataType: string
+		lineageTag: 30b914d9-c558-4069-aafe-32af29a46a11
+		summarizeBy: none
+		sourceColumn: late_cause_label
+		sortByColumn: late_cause_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_cause_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: cee3b809-139d-4295-9678-0f8e1b762222
+		summarizeBy: sum
+		sourceColumn: late_cause_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column months_since_first_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 285744d7-15cc-4f61-a970-65f98b8396e6
+		summarizeBy: sum
+		sourceColumn: months_since_first_order
+
+		annotation SummarizationSetBy = Automatic
+
 	partition fct_orders = m
 		mode: import
 		source =

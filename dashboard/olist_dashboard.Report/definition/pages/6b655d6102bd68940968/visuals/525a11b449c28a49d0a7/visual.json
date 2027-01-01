@@ -201,23 +201,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "567019c5b4b7bcd34ae0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_date"
-              }
-            },
-            "Property": "date_day"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

@@ -4,10 +4,10 @@
   "position": {
     "x": 1597,
     "y": 150,
-    "z": 3006,
+    "z": 9000,
     "height": 170,
     "width": 289,
-    "tabOrder": 3006
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -249,23 +249,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c58b40f1c839a76bd2ab",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Avg Review Score"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

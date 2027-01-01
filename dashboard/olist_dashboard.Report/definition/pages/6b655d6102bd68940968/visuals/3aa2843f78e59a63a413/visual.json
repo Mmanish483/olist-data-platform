@@ -4,10 +4,10 @@
   "position": {
     "x": 972,
     "y": 730,
-    "z": 3009,
+    "z": 12000,
     "height": 300,
     "width": 916,
-    "tabOrder": 3009
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "hundredPercentStackedBarChart",
@@ -23,11 +23,11 @@
                       "Entity": "fct_orders"
                     }
                   },
-                  "Property": "late_cause"
+                  "Property": "late_cause_label"
                 }
               },
-              "queryRef": "fct_orders.late_cause",
-              "nativeQueryRef": "late_cause"
+              "queryRef": "fct_orders.late_cause_label",
+              "nativeQueryRef": "late_cause_label"
             }
           ]
         },
@@ -145,6 +145,129 @@
                     "Right": {
                       "Literal": {
                         "Value": "'seller_late'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9FB7D8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "fct_orders"
+                          }
+                        },
+                        "Property": "late_cause_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'On time'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E07A5F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "fct_orders"
+                          }
+                        },
+                        "Property": "late_cause_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Carrier late'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E2A36'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "fct_orders"
+                          }
+                        },
+                        "Property": "late_cause_label"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Seller late'"
                       }
                     }
                   }
@@ -333,6 +456,7 @@
             }
           ]
         },
+        "howCreated": "User",
         "objects": {
           "general": [
             {
@@ -350,7 +474,7 @@
         }
       },
       {
-        "name": "d2a3efb0c449609e579d",
+        "name": "e6a784b399c0e33c316a",
         "field": {
           "Measure": {
             "Expression": {
@@ -362,6 +486,27 @@
           }
         },
         "type": "Advanced"
+      },
+      {
+        "name": "a0ccf6311c7b39b6d248",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fct_orders"
+              }
+            },
+            "Property": "late_cause_label"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
       }
     ]
   }
