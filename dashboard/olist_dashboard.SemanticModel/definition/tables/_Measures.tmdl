@@ -5,157 +5,177 @@ table _Measures
 	measure Orders = COUNTROWS(fct_orders)
 		formatString: #,0
 		displayFolder: Sales
-		lineageTag: f9c8e7e8-0f53-4fec-8d80-11429b994f8d
+		lineageTag: ae51524f-fe7e-44e9-a0b4-f1a7bf5247a6
 
 	/// Total order value (products + freight), in BRL.
 	measure Revenue = SUM(fct_orders[order_value])
 		formatString: #,0
 		displayFolder: Sales
-		lineageTag: ad57263b-beab-45cf-8115-9955c151e24a
+		lineageTag: 3ba06a5a-6c70-4d91-8d3d-c4a001a38dc4
 
 	/// Average value of an order, in BRL.
 	measure 'Avg Order Value' = DIVIDE([Revenue], [Orders])
 		formatString: #,0
 		displayFolder: Sales
-		lineageTag: 58c14470-d5d2-4660-9de4-e4b2d2bca6e9
+		lineageTag: 9a2bc118-a1c4-432b-baad-dbb11d3fae15
 
 	/// Number of distinct real customers (customer_unique_id).
 	measure Customers = DISTINCTCOUNT(fct_orders[customer_unique_id])
 		formatString: #,0
 		displayFolder: Sales
-		lineageTag: 922a734c-a3e4-4592-9fc1-8cd04791e031
+		lineageTag: 67b1d064-4517-4c71-8e81-ba33f4570583
 
 	/// Orders that reached the customer.
 	measure 'Delivered Orders' = CALCULATE([Orders], fct_orders[is_delivered] = TRUE())
 		formatString: #,0
 		displayFolder: Delivery
-		lineageTag: 31be2c7b-6fb2-4964-bcd9-576d1721fc9b
+		lineageTag: 67c0f4e1-13a0-4288-b96c-2268b81c0fe9
 
 	/// Delivered orders that arrived after the promised date.
 	measure 'Late Orders' = CALCULATE([Orders], fct_orders[is_late] = TRUE())
 		formatString: #,0
 		displayFolder: Delivery
-		lineageTag: f3a2af10-a198-463e-a5b7-5d42a56b93f6
+		lineageTag: 45d1d37d-82fe-4780-ba22-0fc603b62dbf
 
 	/// Share of delivered orders that arrived after the promised date.
 	measure 'Late %' = DIVIDE([Late Orders], [Delivered Orders])
 		formatString: 0.0%
 		displayFolder: Delivery
-		lineageTag: 06e67ddb-2363-4a6d-96e5-0fb47b7099dd
+		lineageTag: 77501d4d-b78f-4392-9abf-0fded4d7f43c
 
 	/// Average days from purchase to delivery (delivered orders only).
 	measure 'Avg Delivery Days' = AVERAGE(fct_orders[delivery_days])
 		formatString: #,0.0
 		displayFolder: Delivery
-		lineageTag: 55b47856-7dc8-4cde-9b64-685c0c4c3b5a
+		lineageTag: c6496f7f-ee42-4cf9-896c-e658ed806791
 
 	/// Average review score (1-5) of orders with a review.
 	measure 'Avg Review Score' = AVERAGE(fct_orders[review_score])
 		formatString: 0.00
 		displayFolder: Delivery
-		lineageTag: f235aa94-1fc0-4a04-82bf-745f47745288
+		lineageTag: 88e1fc82-1223-4231-ae06-bd7c1996fe04
 
 	/// Late orders where the seller shipped on time (delay in transit).
 	measure 'Carrier Late Orders' = CALCULATE([Orders], fct_orders[late_cause] = "carrier_late")
 		formatString: #,0
 		displayFolder: Delivery
-		lineageTag: 9fcafe09-e789-4db0-bd0a-1f39ee9471a2
+		lineageTag: a2063775-8ac4-4f06-9826-ec07af14ac17
 
 	/// Late orders where the seller shipped after the deadline.
 	measure 'Seller Late Orders' = CALCULATE([Orders], fct_orders[late_cause] = "seller_late")
 		formatString: #,0
 		displayFolder: Delivery
-		lineageTag: 8a1788e5-08cc-4b08-b9a3-7bef73f7c065
+		lineageTag: 4cf6ca2e-1613-4c09-99ad-458c79dee2f3
 
 	/// Number of items sold.
 	measure 'Items Sold' = COUNTROWS(fct_order_items)
 		formatString: #,0
 		displayFolder: Sellers
-		lineageTag: 3aa8726c-5f9c-479d-b948-cb3d2cc89c9c
+		lineageTag: 2d8ca674-5653-4910-9737-08e8438f437b
 
 	/// Share of shipped items that the seller handed to the carrier after the deadline.
 	measure 'Items Shipped Late %' = DIVIDE(CALCULATE(COUNTROWS(fct_order_items), fct_order_items[is_shipped_late_by_seller] = TRUE()), CALCULATE(COUNTROWS(fct_order_items), NOT ISBLANK(fct_order_items[shipped_at])))
 		formatString: 0.0%
 		displayFolder: Sellers
-		lineageTag: 6aebcfe2-015f-465f-a4af-e1ce7caa175c
+		lineageTag: ed5d2999-40a7-416e-b8cf-adef2ac33e5e
 
 	/// Customers who placed more than one order.
 	measure 'Repeat Customers' = CALCULATE(COUNTROWS(dim_customers), dim_customers[is_repeat_customer] = TRUE())
 		formatString: #,0
 		displayFolder: Customers
-		lineageTag: c10c68c1-398e-4168-b86a-93a9fb3e5bae
+		lineageTag: 42ecec28-f081-485b-8814-9cb555b0cbdd
 
 	/// Share of customers who placed more than one order.
 	measure 'Repeat Rate %' = DIVIDE([Repeat Customers], COUNTROWS(dim_customers))
 		formatString: 0.0%
 		displayFolder: Customers
-		lineageTag: d9d1f694-e943-462d-b2a8-31fcc9f21ba3
+		lineageTag: 01ccdd02-f74c-4a5f-ac5d-e3a4a0d0a4cb
 
 	measure 'Late Revenue %' = DIVIDE([Late Revenue], [Delivered Revenue])
 		formatString: 0.0%
 		displayFolder: Sales
-		lineageTag: abab6677-b5f3-4987-8759-bb0b42e24aca
+		lineageTag: 296f7830-3e22-404e-a6e7-1509a6cc9a7c
 
 	measure 'Delivered Revenue' = CALCULATE([Revenue], fct_orders[is_delivered] = TRUE())
 		formatString: #,0
 		displayFolder: Sales
-		lineageTag: c56740d8-7989-431a-a08a-2b0973bc4417
+		lineageTag: 9015442f-a092-45eb-a581-13ae76628246
 
 	measure 'Late Revenue' = CALCULATE([Revenue], fct_orders[is_late] = TRUE())
 		formatString: #,0
 		displayFolder: Sales
-		lineageTag: cceb5796-504c-4d22-b930-cbbc2192895d
+		lineageTag: f40fb17b-fed7-4270-a56c-367ffc102220
 
 	measure 'Selected Period' = "Period: " & FORMAT(MIN(dim_date[date_day]), "d mmm yyyy") & " – " & FORMAT(MAX(dim_date[date_day]), "d mmm yyyy")
 		displayFolder: Labels
-		lineageTag: dffbb8a8-f1c1-4736-bfb2-f064f1b35dd2
+		lineageTag: cc689733-5b31-4add-aabc-4cd39dd57fb5
 
 	measure 'Revenue YoY %' = VAR LatestYear = YEAR(MAX(dim_date[date_day])) RETURN CALCULATE([Revenue], 'Time Intelligence'[Period] = "YoY %", dim_date[year] = LatestYear)
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Growth
-		lineageTag: 8c32658e-eb28-4669-986e-200e0d41a736
+		lineageTag: 8e55f09a-f7bd-410d-b391-af40cf7678e0
 
 	measure 'Orders YoY %' = VAR LatestYear = YEAR(MAX(dim_date[date_day])) RETURN CALCULATE([Orders], 'Time Intelligence'[Period] = "YoY %", dim_date[year] = LatestYear)
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Growth
-		lineageTag: bb9f03d2-186a-4ccb-88da-784c30f5a082
+		lineageTag: 2c95570d-6965-46d0-b979-fe60dece91f7
 
 	measure 'Revenue YoY Color' = IF([Revenue YoY %] >= 0, "#2E7D5B", "#B6462A")
 		displayFolder: Colors
-		lineageTag: b9215dfe-dfbe-4352-b89f-e710e0594e87
+		lineageTag: dcbb8e22-e680-4e12-b1a2-51428fae5270
 
 	measure 'Orders YoY Color' = IF([Orders YoY %] >= 0, "#2E7D5B", "#B6462A")
 		displayFolder: Colors
-		lineageTag: 3e0f4548-187d-4d28-9176-36d6eb014858
+		lineageTag: 758c05fc-a858-4811-bc7d-2fa7174dc616
 
 	measure 'Avg Review Late' = CALCULATE([Avg Review Score], fct_orders[is_late] = TRUE())
 		formatString: 0.00
 		displayFolder: Delivery
-		lineageTag: a8612be3-ae0a-4705-9c1f-0140afc61ccf
+		lineageTag: a988c189-4b9b-4e9d-bb11-81e9cf26f0ef
 
 	measure 'State Color' = SWITCH(SELECTEDVALUE(fct_orders[customer_state]), "RJ", "#E07A5F", "SP", "#1F4E79", "#9FB7D8")
 		displayFolder: Colors
-		lineageTag: 0d132d86-f2aa-440b-8931-1f1bf23275a7
+		lineageTag: 34e915b3-cdd6-4422-a3ef-020c5640a1cd
 
 	measure 'Carrier Share of Late' = DIVIDE([Carrier Late Orders], [Late Orders])
 		formatString: 0%
 		displayFolder: Delivery
-		lineageTag: 206f25e8-7b23-41f1-82c4-588d40ae0cb0
+		lineageTag: 73a5e78c-d722-4da9-9794-578d73c0c031
 
 	measure 'Seller Share of Late' = DIVIDE([Seller Late Orders], [Late Orders])
 		formatString: 0%
 		displayFolder: Delivery
-		lineageTag: 779d34c4-cc8d-4e66-a73d-87b79119b923
+		lineageTag: 06a204c2-2b19-45b8-b4e4-945e17d82b42
 
 	measure 'Late % If Seller Ships Late' = CALCULATE([Late %], fct_orders[is_shipped_late_by_seller] = TRUE())
 		formatString: 0.0%
 		displayFolder: Delivery
-		lineageTag: 33fc9e59-85be-486c-a43a-edb424b0a3be
+		lineageTag: d21d63e4-3fe0-4d62-b2f7-89676111a2d0
 
 	measure 'Late % If Seller Ships On Time' = CALCULATE([Late %], fct_orders[is_shipped_late_by_seller] = FALSE())
 		formatString: 0.0%
 		displayFolder: Delivery
-		lineageTag: bee30bed-5e17-47a4-8a1e-739a14e90560
+		lineageTag: b10ef407-bee8-43af-ba6b-e8075a7a8ce3
+
+	measure 'RJ Avoidable Late Orders' = VAR RJDelivered = CALCULATE([Delivered Orders], fct_orders[customer_state] = "RJ") VAR RJLate = CALCULATE([Late Orders], fct_orders[customer_state] = "RJ") VAR Target = [RJ Target Late % Value] RETURN MAX(RJLate - RJDelivered * Target, 0)
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 904d2a00-0059-4b77-a685-49f8faa82abf
+
+	measure 'RJ Avoidable Share' = DIVIDE([RJ Avoidable Late Orders], [Late Orders])
+		formatString: 0%
+		displayFolder: Scenario
+		lineageTag: 5fc96e12-563e-40d2-899e-dd6dd9b9e9ac
+
+	measure 'Avg Promised Days' = AVERAGEX(FILTER(fct_orders, NOT ISBLANK(fct_orders[delivery_days]) && NOT ISBLANK(fct_orders[delivery_delay_days])), fct_orders[delivery_days] - fct_orders[delivery_delay_days])
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: f7028dd7-3989-4347-ad01-e42845fdc718
+
+	measure 'Avg Promise Buffer' = [Avg Promised Days] - [Avg Delivery Days]
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: 01484149-3c11-4a70-8696-66667eb3be66
 
 	column Column1
 		dataType: string

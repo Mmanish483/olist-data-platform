@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Repeat Rate %"
+                  "Property": "Carrier Share of Late"
                 }
               },
-              "queryRef": "_Measures.Repeat Rate %",
-              "nativeQueryRef": "Repeat rate",
-              "displayName": "Repeat rate"
+              "queryRef": "_Measures.Carrier Share of Late",
+              "nativeQueryRef": "Late orders delayed in transit",
+              "displayName": "Late orders delayed in transit"
             }
           ]
         }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "36D"
+                  "Value": "32D"
                 }
               }
             },
@@ -73,20 +73,6 @@
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "32D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Repeat Rate %"
           }
         }
       ],
@@ -141,7 +127,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Repeat Customers"
+                  "Property": "Seller Share of Late"
                 }
               }
             }
@@ -154,9 +140,26 @@
                 }
               }
             ],
-            "metadata": "_Measures.Repeat Rate %",
-            "id": "field-7efb51fd-95cf-4c2d-e554-d9273ee8f9ab",
+            "metadata": "_Measures.Carrier Share of Late",
+            "id": "field-fc35a08a-76f2-b1c2-8b9e-1bbcec1416a7",
             "order": 0
+          }
+        }
+      ],
+      "referenceLabelValue": [
+        {
+          "properties": {
+            "valueFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Carrier Share of Late",
+            "id": "field-fc35a08a-76f2-b1c2-8b9e-1bbcec1416a7"
           }
         }
       ],
@@ -173,7 +176,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'customers bought again\t'"
+                  "Value": "'caused by sellers shipping late'"
                 }
               }
             },
@@ -186,32 +189,8 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Repeat Rate %",
-            "id": "field-7efb51fd-95cf-4c2d-e554-d9273ee8f9ab"
-          }
-        }
-      ],
-      "referenceLabelValue": [
-        {
-          "properties": {
-            "valueFontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "valueDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Repeat Rate %",
-            "id": "field-7efb51fd-95cf-4c2d-e554-d9273ee8f9ab"
+            "metadata": "_Measures.Carrier Share of Late",
+            "id": "field-fc35a08a-76f2-b1c2-8b9e-1bbcec1416a7"
           }
         }
       ]

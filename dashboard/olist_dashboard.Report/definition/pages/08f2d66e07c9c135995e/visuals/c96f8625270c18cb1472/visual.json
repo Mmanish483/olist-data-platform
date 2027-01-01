@@ -60,7 +60,7 @@
             "startDate": {
               "expr": {
                 "Literal": {
-                  "Value": "datetime'2017-01-26T00:56:55.842'"
+                  "Value": "datetime'2017-01-01T00:00:00'"
                 }
               }
             },
@@ -141,7 +141,7 @@
                         },
                         "Right": {
                           "Literal": {
-                            "Value": "datetime'2017-01-26T00:00:00'"
+                            "Value": "datetime'2017-01-01T00:00:00'"
                           }
                         }
                       }

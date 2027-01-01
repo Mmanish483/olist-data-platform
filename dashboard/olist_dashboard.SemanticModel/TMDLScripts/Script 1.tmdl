@@ -139,6 +139,14 @@ createOrReplace
 			formatString: 0%
 			displayFolder: Scenario
 
+		measure 'Avg Promised Days' = AVERAGEX(FILTER(fct_orders, NOT ISBLANK(fct_orders[delivery_days]) && NOT ISBLANK(fct_orders[delivery_delay_days])), fct_orders[delivery_days] - fct_orders[delivery_delay_days])
+			formatString: 0.0
+			displayFolder: Delivery
+
+		measure 'Avg Promise Buffer' = [Avg Promised Days] - [Avg Delivery Days]
+			formatString: 0.0
+			displayFolder: Delivery
+
 		column Column1
 			dataType: string
 			lineageTag: 41ff14ff-bcbf-486b-b526-c1da7a6f4f73

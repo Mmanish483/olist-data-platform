@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1c4ac64247b8e6ac0ea5",
+  "position": {
+    "x": 1051.4130121743683,
+    "y": 349.264563424532,
+    "z": 9001,
+    "height": 90.483047519308812,
+    "width": 837.8730200287996,
+    "tabOrder": 9001
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Move the slider: how many late orders would we avoid if Rio de Janeiro's late rate fell to this level? São Paulo today: 4.5%.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#55606c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
