@@ -415,3 +415,27 @@ Check numbers before sharing: I caught a wrong baseline in the sample size (1.0%
   first_order_month and months_since_first_order (window function) for the cohort matrix.
   97,418 orders in month 0, only 476 in month 1.
 - Changing a field resets per-category colours: fix names and labels before formatting.
+
+## Day 6 (part 3): Delivery page and Seller scorecard
+
+**Lesson:** A number only makes sense in context: compared with a target, the average or the previous period.
+
+- Delivery state charts use fct_orders[customer_state] (address on the order), not
+  dim_customers[state] (latest address). RJ 12.2% -> 12.1% (matches notebook).
+- Rate x volume: small states (e.g. RR) have noisy rates; RJ = high rate AND 12,310 orders.
+- What-if parameter 'RJ Target Late %' (0–15%, default 4.5% = SP). Measure:
+  RJ late orders - RJ delivered x target = 941 avoidable late orders (14% of all late).
+- Colour measure: SWITCH(SELECTEDVALUE(state), "RJ", coral, "SP", blue, light blue) + fx > Field value.
+- Avg Promised Days = AVERAGEX over delivered orders of (delivery_days - delivery_delay_days).
+  Filter blanks first: in DAX, blank - 5 = -5. Buffer about 12 days overall.
+- Seller shipped late -> 21.1% late vs 5.4% (Jan 2017–Aug 2018; notebook 20.8% = wider period).
+- Always check the date slicer (subtitle) before comparing numbers, and refresh Power BI
+  after every dbt build + export.
+- Drill-through page 'Seller scorecard' (hidden): field dim_sellers[seller_id], Keep all filters on.
+  Source visual must use the same field and be on another page.
+  Clear the drill filter with the eraser (not X) before saving.
+- REMOVEFILTERS(dim_sellers) -> "all sellers" benchmark on each card.
+- TREATAS(VALUES(fct_order_items[order_id]), fct_orders[order_id]) -> seller filter reaches
+  fct_orders (avg delivery days per seller) without a bidirectional relationship.
+- "+ 0" in the numerator shows 0% instead of blank for sellers with no late items.
+- 
