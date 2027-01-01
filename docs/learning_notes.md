@@ -394,3 +394,24 @@ Check numbers before sharing: I caught a wrong baseline in the sample size (1.0%
   Each visual title states the finding, not just the metric name.
 - PL-300: this project covers modelling, DAX, visuals and RLS. Still to study:
   Power Query, the Power BI Service (workspaces, apps, refresh, gateways), Copilot and Fabric basics.
+
+  ## Day 6 (part 2): Overview page and advanced DAX
+
+- Denominators: Late Revenue % uses Delivered Revenue (same is_delivered filter as Delivered Orders).
+  7.3% (all revenue) vs 7.5% (delivered) = two definitions, not a bug.
+- Date slicer (Between) on dim_date[date_day], inside the report-level filter (Jan 2017–Aug 2018).
+  Measure 'Selected Period' shows the chosen dates in the header.
+- Calculation group 'Time Intelligence' (column Period): Current, Previous Year, YoY, YoY %.
+  SELECTEDMEASURE() = the measure in the visual. YoY % has dynamic format string "0.0%".
+  Guard: YoY is blank if the previous period starts before 1 Jan 2017 (avoids +12,390% for 2017).
+- Card YoY: CALCULATE([Revenue], 'Time Intelligence'[Period] = "YoY %", dim_date[year] = latest year)
+  -> Jan–Aug 2018 vs Jan–Aug 2017 = +139.4% revenue, +135.1% orders.
+- YoY % is a change (0% = same). An index (165) means "% of last year" and is harder to read.
+- Colour measures return hex text; used with fx > Field value. Up = green for growth;
+  for Late %, down is good.
+- Reference labels add a context line to each card (late orders score 2.27 vs 4.09 overall).
+- TMDL: DAX lines must be indented deeper than formatString/displayFolder.
+- dbt: added late_cause_label + late_cause_sort (business labels, fixed order),
+  first_order_month and months_since_first_order (window function) for the cohort matrix.
+  97,418 orders in month 0, only 476 in month 1.
+- Changing a field resets per-category colours: fix names and labels before formatting.
